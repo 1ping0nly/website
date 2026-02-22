@@ -454,6 +454,7 @@ body::after {
     gap: var(--space-xs);
     transform: none;
     opacity: 1;
+    visibility: visible;
     pointer-events: auto;
   }
 
