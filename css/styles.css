@@ -159,10 +159,9 @@ nav {
   color: var(--color-accent);
 }
 
-/* Mobile nav: checkbox hack */
-.nav-toggle {
-  display: none;
-}
+/* Mobile nav: checkbox hack
+   The checkbox is hidden via .visually-hidden in HTML,
+   but remains focusable so :checked works reliably. */
 
 .nav-toggle-label {
   display: flex;
