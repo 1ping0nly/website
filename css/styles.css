@@ -1,6 +1,6 @@
 /* ============================================================
-   1ping0nly.com — Terminal Noir
-   A dark, CRT-inspired aesthetic elevated with editorial precision.
+   1ping0nly.com — One Ping Only
+   Dark, precise, sonar-inspired. "Those who get it, get it."
    No external dependencies. No JavaScript. Pure CSS.
    ============================================================ */
 
@@ -23,10 +23,10 @@
   --color-text-muted:   #6a6a78;
   --color-text-bright:  #e8e8f0;
   --color-heading:      #f0f0f8;
-  --color-accent:       #00e5a0;
-  --color-accent-dim:   #00b87e;
-  --color-accent-glow:  rgba(0, 229, 160, 0.15);
-  --color-accent-pulse: rgba(0, 229, 160, 0.4);
+  --color-accent:       #00ff66;
+  --color-accent-dim:   #00cc52;
+  --color-accent-glow:  rgba(0, 255, 102, 0.12);
+  --color-accent-pulse: rgba(0, 255, 102, 0.35);
 
   /* Typography */
   --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
@@ -239,6 +239,39 @@ nav {
   padding-top: var(--space-3xl);
   padding-bottom: var(--space-2xl);
   position: relative;
+  overflow: hidden;
+}
+
+/* Sonar sweep — faint rotating arm behind the hero content */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 140%;
+  height: 140%;
+  transform: translate(-50%, -50%);
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 350deg,
+    var(--color-accent-glow) 355deg,
+    transparent 360deg
+  );
+  opacity: 0.4;
+  animation: sonar-sweep 8s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes sonar-sweep {
+  from { rotate: 0deg; }
+  to { rotate: 360deg; }
 }
 
 .hero-title {
@@ -288,23 +321,28 @@ nav {
   width: 0.3em;
   height: 0.3em;
   border: 2px solid var(--color-accent);
-  animation: ping-radiate 2.8s var(--ease-out) infinite;
+  animation: ping-radiate 4s var(--ease-out) infinite;
 }
 
 @keyframes ping-radiate {
-  0% {
+  0%, 30% {
+    width: 0.3em;
+    height: 0.3em;
+    opacity: 0;
+  }
+  32% {
     width: 0.3em;
     height: 0.3em;
     opacity: 0.8;
   }
-  70% {
-    width: 1.8em;
-    height: 1.8em;
+  80% {
+    width: 2.2em;
+    height: 2.2em;
     opacity: 0;
   }
   100% {
-    width: 1.8em;
-    height: 1.8em;
+    width: 2.2em;
+    height: 2.2em;
     opacity: 0;
   }
 }
@@ -420,24 +458,6 @@ footer {
   border: 0;
 }
 
-/* Scanline overlay for subtle CRT texture (applied to body via pseudo) */
-body::after {
-  content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 9999;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 2px,
-    rgba(0, 0, 0, 0.03) 2px,
-    rgba(0, 0, 0, 0.03) 4px
-  );
-}
 
 /* --- Responsive: Tablet+ (640px) --- */
 @media (min-width: 40rem) {
